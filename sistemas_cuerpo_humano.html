@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas del Cuerpo Humano — Sistemas Biológicos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --parchment: #ede5d0;
+    --ink: #1a1410;
+    --sepia: #6b4c2a;
+    --rust: #8b3a1a;
+    --gold: #c9962a;
+    --bone: #d4c5a9;
+    --osseo: #7a6b52;
+    --muscular: #8b1a1a;
+    --nervioso: #1a3a6b;
+    --reproductor: #4a1a5c;
+    --accent-osseo: #c8a96e;
+    --accent-muscular: #d4695a;
+    --accent-nervioso: #5a8fd4;
+    --accent-reproductor: #b06ad4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── FONDO con textura de pergamino ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    background: var(--ink);
+    padding: 60px 40px 50px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, #2a1f14 0%, var(--ink) 70%);
+  }
+
+  header::after {
+    content: '✦ ATLAS ANATÓMICO ✦';
+    position: absolute;
+    top: 12px; left: 50%; transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 6px;
+    opacity: 0.7;
+  }
+
+  .header-ornament {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    color: var(--cream);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    position: relative;
+  }
+
+  header h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  header p.subtitle {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--bone);
+    margin-top: 14px;
+    position: relative;
+    opacity: 0.85;
+  }
+
+  .header-line {
+    width: 120px; height: 1px;
+    background: var(--gold);
+    margin: 18px auto;
+    position: relative;
+  }
+
+  .header-line::before, .header-line::after {
+    content: '◆';
+    position: absolute;
+    top: -6px;
+    color: var(--gold);
+    font-size: 10px;
+  }
+  .header-line::before { left: -14px; }
+  .header-line::after  { right: -14px; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    border-bottom: 2px solid var(--gold);
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+  }
+
+  nav a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 14px 22px;
+    color: var(--bone);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-right: 1px solid #333;
+    transition: all 0.25s ease;
+  }
+
+  nav a:hover { background: #2a2018; color: var(--gold); }
+  nav a.osseo:hover   { color: var(--accent-osseo); }
+  nav a.muscular:hover{ color: var(--accent-muscular); }
+  nav a.nervioso:hover{ color: var(--accent-nervioso); }
+  nav a.reprod:hover  { color: var(--accent-reproductor); }
+
+  /* ── PESTAÑA RECURSOS ── */
+  nav a.recursos-tab {
+    background: var(--gold);
+    color: var(--ink) !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 14px 32px;
+    border-right: none;
+    border-left: 2px solid #a87820;
+    gap: 10px;
+    position: relative;
+    transition: all 0.25s ease;
+    margin-left: auto;
+  }
+
+  nav a.recursos-tab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  nav a.recursos-tab:hover {
+    background: #e0a820;
+    color: var(--ink) !important;
+    transform: scaleY(1.06);
+    box-shadow: 0 4px 20px rgba(201,150,42,0.5);
+  }
+
+  nav a.recursos-tab .recursos-icon {
+    font-size: 15px;
+  }
+
+  nav a .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-osseo    { background: var(--accent-osseo); }
+  .dot-muscular { background: var(--accent-muscular); }
+  .dot-nervioso { background: var(--accent-nervioso); }
+  .dot-reprod   { background: var(--accent-reproductor); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    position: relative; z-index: 1;
+  }
+
+  /* ── INTRO ── */
+  .intro-block {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 70px;
+    padding: 40px;
+    border: 1px solid var(--bone);
+    background: rgba(245,240,232,0.8);
+    position: relative;
+  }
+
+  .intro-block::before, .intro-block::after {
+    content: '◈';
+    position: absolute;
+    font-size: 24px;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+  .intro-block::before { top: 10px; left: 14px; }
+  .intro-block::after  { bottom: 10px; right: 14px; }
+
+  .intro-block p {
+    font-style: italic;
+    color: var(--sepia);
+    font-size: 1.05rem;
+  }
+
+  /* ── SECTION ── */
+  .sistema {
+    margin-bottom: 90px;
+    position: relative;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sistema:nth-child(2) { animation-delay: 0.1s; }
+  .sistema:nth-child(3) { animation-delay: 0.2s; }
+  .sistema:nth-child(4) { animation-delay: 0.3s; }
+  .sistema:nth-child(5) { animation-delay: 0.4s; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 36px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--bone);
+    position: relative;
+  }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    opacity: 0.12;
+    position: absolute;
+    right: 0; bottom: 10px;
+    pointer-events: none;
+  }
+
+  .section-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .icon-osseo    { background: var(--osseo); }
+  .icon-muscular { background: var(--muscular); }
+  .icon-nervioso { background: var(--nervioso); }
+  .icon-reprod   { background: var(--reproductor); }
+
+  .section-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .section-title-block .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 4px;
+  }
+
+  .osseo-color    { color: var(--osseo); }
+  .muscular-color { color: var(--muscular); }
+  .nervioso-color { color: var(--nervioso); }
+  .reprod-color   { color: var(--reproductor); }
+
+  /* ── CONTENT GRID ── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 720px) { .content-grid { grid-template-columns: 1fr; } }
+
+  /* ── IMAGE CARD ── */
+  .img-card {
+    border: 1px solid var(--bone);
+    overflow: hidden;
+    background: var(--parchment);
+    position: relative;
+  }
+
+  .img-card img {
+    width: 100%; height: 260px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(15%);
+    transition: filter 0.3s;
+  }
+
+  .img-card:hover img { filter: sepia(0%); }
+
+  .img-caption {
+    padding: 12px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--osseo);
+    border-top: 1px solid var(--bone);
+    text-transform: uppercase;
+  }
+
+  /* ── INFO CARD ── */
+  .info-card {
+    background: var(--parchment);
+    border: 1px solid var(--bone);
+    border-left: 4px solid var(--bone);
+    padding: 28px 28px 24px;
+  }
+
+  .info-card.osseo    { border-left-color: var(--accent-osseo); }
+  .info-card.muscular { border-left-color: var(--accent-muscular); }
+  .info-card.nervioso { border-left-color: var(--accent-nervioso); }
+  .info-card.reprod   { border-left-color: var(--accent-reproductor); }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .info-card p { font-size: 0.93rem; color: #3a2e22; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom: 0; }
+
+  /* ── FACTS ROW ── */
+  .facts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .fact-chip {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 16px 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fact-chip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background: linear-gradient(135deg, white, transparent);
+  }
+
+  .fact-chip .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .fact-chip .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ── DETAIL LIST ── */
+  .detail-list {
+    background: var(--parchment);
+    border: 1px solid var(--bone);
+    padding: 28px;
+    margin-bottom: 32px;
+  }
+
+  .detail-list h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--bone);
+  }
+
+  .detail-list ul { list-style: none; }
+  .detail-list li {
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--bone);
+    display: flex;
+    gap: 10px;
+    font-size: 0.93rem;
+    color: #3a2e22;
+  }
+
+  .detail-list li::before {
+    content: '→';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── LINKS SECTION ── */
+  .links-section {
+    background: var(--ink);
+    padding: 28px 32px;
+    margin-top: 32px;
+    position: relative;
+  }
+
+  .links-section::before {
+    content: 'RECURSOS & REFERENCIAS';
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .resource-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--bone);
+    font-size: 0.82rem;
+    transition: all 0.2s;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .resource-link:hover {
+    background: rgba(201,150,42,0.12);
+    border-color: var(--gold);
+    color: var(--cream);
+  }
+
+  .resource-link .link-icon {
+    width: 32px; height: 32px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .resource-link .link-text .source {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    margin: 60px 0;
+    color: var(--bone);
+    font-size: 20px;
+    letter-spacing: 16px;
+    opacity: 0.4;
+  }
+
+  /* ── FULL-WIDTH TEXT ── */
+  .full-text {
+    background: var(--parchment);
+    border: 1px solid var(--bone);
+    padding: 32px 36px;
+    margin-bottom: 32px;
+  }
+
+  .full-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 14px;
+    color: var(--sepia);
+  }
+
+  .full-text p {
+    font-size: 0.93rem;
+    color: #3a2e22;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+    font-size: 0.88rem;
+  }
+
+  .data-table th {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--bone);
+    background: var(--parchment);
+    vertical-align: top;
+  }
+
+  .data-table tr:hover td { background: var(--cream); }
+
+  /* ══════════════════════════════
+     GALERÍA DE FOTOS
+  ══════════════════════════════ */
+  .galeria-section {
+    margin-bottom: 80px;
+    position: relative;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .galeria-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--bone);
+  }
+
+  .galeria-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--sepia);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .galeria-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--sepia);
+    line-height: 1.1;
+  }
+
+  .galeria-title .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 4px;
+  }
+
+  /* Zona de carga */
+  .foto-dropzone {
+    border: 2px dashed var(--bone);
+    background: var(--parchment);
+    border-radius: 0;
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.25s ease;
+    margin-bottom: 28px;
+  }
+
+  .foto-dropzone:hover,
+  .foto-dropzone.dragover {
+    border-color: var(--gold);
+    background: rgba(201,150,42,0.06);
+  }
+
+  .foto-dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .foto-dropzone-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+
+  .foto-dropzone h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--sepia);
+    margin-bottom: 6px;
+  }
+
+  .foto-dropzone p {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--osseo);
+    opacity: 0.7;
+  }
+
+  .foto-types {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .foto-type-tag {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    text-transform: uppercase;
+  }
+
+  /* Grid de fotos */
+  .foto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    min-height: 0;
+  }
+
+  .foto-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--bone);
+    background: var(--parchment);
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    animation: fadeUp 0.35s ease both;
+  }
+
+  .foto-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(10%);
+    transition: filter 0.3s, transform 0.35s ease;
+  }
+
+  .foto-card:hover img {
+    filter: sepia(0%);
+    transform: scale(1.06);
+  }
+
+  .foto-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,20,16,0.75) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 10px 12px;
+  }
+
+  .foto-card:hover .foto-card-overlay {
+    opacity: 1;
+  }
+
+  .foto-card-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--cream);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+  }
+
+  .btn-foto-del {
+    background: rgba(139,58,26,0.85);
+    border: none;
+    color: var(--cream);
+    width: 26px; height: 26px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .btn-foto-del:hover { background: var(--rust); }
+
+  /* Estado vacío galería */
+  .foto-empty {
+    text-align: center;
+    padding: 32px;
+    color: var(--osseo);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px dashed var(--bone);
+    background: var(--parchment);
+    opacity: 0.6;
+  }
+
+  /* Lightbox */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,8,6,0.92);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox-overlay.active { display: flex; }
+
+  .lightbox-img {
+    max-width: 90vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border: 1px solid var(--gold);
+    animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 22px; right: 28px;
+    background: var(--ink);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: 40px; height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    z-index: 501;
+  }
+
+  .lightbox-close:hover { background: #2a1f14; }
+
+  .lightbox-caption {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bone);
+    opacity: 0.7;
+  }
+
+  /* Contador de fotos */
+  .foto-counter {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--osseo);
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  .foto-counter span { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .foto-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--osseo);
+    text-align: center;
+    padding: 36px 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border-top: 2px solid var(--gold);
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 44px; height: 44px;
+    background: var(--ink);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    z-index: 200;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .scroll-top.visible { opacity: 1; }
+
+  /* ─── TOOLTIP ─── */
+  abbr { cursor: help; text-decoration: underline dotted var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAV ANCLA -->
+<a class="scroll-top" href="#top" id="scrollBtn" title="Volver arriba">↑</a>
+
+<!-- ══════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════ -->
+<header id="top">
+  <div class="header-ornament">
+    <h1>El Cuerpo <span>Humano</span></h1>
+  </div>
+  <div class="header-line"></div>
+  <p class="subtitle">Sistemas Biológicos — Atlas Educativo Interactivo &nbsp;·&nbsp; Ciencias Naturales</p>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════════ -->
+<nav aria-label="Sistemas">
+  <a href="#osseo"      class="osseo">    <span class="dot dot-osseo"></span>    Sistema Óseo</a>
+  <a href="#muscular"   class="muscular"> <span class="dot dot-muscular"></span>  Sistema Muscular</a>
+  <a href="#nervioso"   class="nervioso"> <span class="dot dot-nervioso"></span>  Sistema Nervioso</a>
+  <a href="#reproductor"class="reprod">   <span class="dot dot-reprod"></span>    Sistema Reproductor</a>
+  <a href="#galeria"    class="galeria-nav"><span class="dot" style="background:#c9962a"></span> Galería</a>
+  <a href="index.html" class="recursos-tab" title="Ir a Recursos Educativos">
+    <span class="recursos-icon">📂</span> RECURSOS
+  </a>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════ -->
+<main>
+
+  <div class="intro-block">
+    <p>El cuerpo humano es una obra maestra de ingeniería biológica. Sus sistemas trabajan en perfecta coordinación para mantener la homeostasis y garantizar la supervivencia. Este atlas recorre cuatro de sus sistemas fundamentales con rigor científico y orientación pedagógica.</p>
+  </div>
+
+  <!-- ════════════════════════════════════
+       I. SISTEMA ÓSEO
+  ════════════════════════════════════ -->
+  <section class="sistema" id="osseo">
+    <div class="section-header">
+      <div class="section-icon icon-osseo">🦴</div>
+      <div class="section-title-block">
+        <div class="tag">Sistema I — Aparato locomotor</div>
+        <h2 class="osseo-color">Sistema Óseo</h2>
+      </div>
+      <div class="section-number osseo-color">I</div>
+    </div>
+
+    <!-- Facts -->
+    <div class="facts-row">
+      <div class="fact-chip"><span class="num">206</span><span class="label">Huesos en adulto</span></div>
+      <div class="fact-chip"><span class="num">270</span><span class="label">Huesos al nacer</span></div>
+      <div class="fact-chip"><span class="num">300+</span><span class="label">Articulaciones</span></div>
+      <div class="fact-chip"><span class="num">~15%</span><span class="label">Peso corporal total</span></div>
+    </div>
+
+    <!-- Grid imagen + definición -->
+    <div class="content-grid">
+      <div class="img-card">
+        <img src="https://thumbs.dreamstime.com/z/crneo-humano-vista-lateral-22411168.jpg">
+        <div class="img-caption">Fig. 1 — Esqueleto humano, vista anterior (Wikimedia Commons)</div>
+      </div>
+      <div class="info-card osseo">
+        <h3>¿Qué es el Sistema Óseo?</h3>
+        <p>El sistema óseo o esqueleto es el conjunto de huesos y cartílagos que forman la estructura rígida del cuerpo. Constituye el soporte mecánico sobre el que se insertan los músculos, protege órganos vitales y actúa como reservorio mineral.</p>
+        <p>Se divide en <strong>esqueleto axial</strong> (cráneo, columna vertebral, costillas y esternón) y <strong>esqueleto apendicular</strong> (cintura escapular, miembros superiores, cintura pélvica y miembros inferiores).</p>
+        <p>El tejido óseo es un tejido conjuntivo especializado, dinámico y en constante remodelación a través de la acción coordinada de <abbr title="Células formadoras de hueso">osteoblastos</abbr> y <abbr title="Células destructoras de hueso">osteoclastos</abbr>.</p>
+      </div>
+    </div>
+
+    <!-- Tabla de huesos -->
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Región</th>
+          <th>Estructura</th>
+          <th>Número</th>
+          <th>Función Principal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Cráneo</td><td>Huesos craneales + faciales</td><td>22</td><td>Proteger encéfalo y órganos sensoriales</td></tr>
+        <tr><td>Columna vertebral</td><td>Vértebras cervicales, torácicas, lumbares, sacro, cóccix</td><td>33</td><td>Sostén axial, protección medular</td></tr>
+        <tr><td>Tórax</td><td>12 pares de costillas + esternón</td><td>25</td><td>Protección cardiopulmonar</td></tr>
+        <tr><td>Miembro superior</td><td>Clavícula, escápula, húmero, radio, cúbito, carpo, metacarpo, falanges</td><td>64</td><td>Movilidad y manipulación</td></tr>
+        <tr><td>Miembro inferior</td><td>Coxal, fémur, rótula, tibia, peroné, tarso, metatarso, falanges</td><td>62</td><td>Locomoción y soporte de peso</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Funciones y tejido óseo -->
+    <div class="content-grid">
+      <div class="detail-list">
+        <h3>Funciones del esqueleto</h3>
+        <ul>
+          <li>Soporte mecánico del cuerpo y postura erecta</li>
+          <li>Protección de órganos vitales (corazón, pulmones, cerebro)</li>
+          <li>Punto de inserción para músculos esqueléticos</li>
+          <li>Hematopoyesis: producción de células sanguíneas en médula roja</li>
+          <li>Almacenamiento de calcio (99 %), fósforo y magnesio</li>
+          <li>Reserva de lípidos en médula ósea amarilla</li>
+        </ul>
+      </div>
+      <div class="detail-list">
+        <h3>Tipos de tejido y hueso</h3>
+        <ul>
+          <li><strong>Hueso compacto (cortical):</strong> denso, exterior, organizado en osteonas</li>
+          <li><strong>Hueso esponjoso (trabecular):</strong> interior, red tridimensional con médula</li>
+          <li><strong>Hueso largo:</strong> fémur, húmero — crecimiento en longitud</li>
+          <li><strong>Hueso corto:</strong> carpo, tarso — resistencia al impacto</li>
+          <li><strong>Hueso plano:</strong> cráneo, escápula — protección y amplia inserción</li>
+          <li><strong>Hueso irregular:</strong> vértebras, huesos faciales</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="full-text">
+      <h3>Remodelación ósea y patologías frecuentes</h3>
+      <p>El hueso se remodela continuamente a lo largo de la vida. Los <strong>osteoblastos</strong> sintetizan matriz ósea (osteoide) que luego se mineraliza, mientras que los <strong>osteoclastos</strong> reabsorben el tejido antiguo. Este equilibrio es regulado por la hormona paratiroidea (PTH), calcitonina, vitamina D y estrógenos.</p>
+      <p>Entre las patologías más relevantes se encuentran la <strong>osteoporosis</strong> (pérdida de densidad ósea, frecuente en mujeres posmenopáusicas), la <strong>artritis</strong> (inflamación articular), la <strong>raquitismo</strong> (por deficiencia de vitamina D en niños), las fracturas óseas y la <strong>escoliosis</strong> (desviación lateral de la columna).</p>
+    </div>
+
+    <!-- Links -->
+    <div class="links-section">
+      <div class="links-grid">
+        <a class="resource-link" href="https://www.kenhub.com/es/library/anatomia/esqueleto-humano" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#c9962a22">🦴</div>
+          <div class="link-text"><div class="source">Kenhub</div>Esqueleto Humano Completo</div>
+        </a>
+        <a class="resource-link" href="https://www.britannica.com/science/human-skeleton" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#c9962a22">📖</div>
+          <div class="link-text"><div class="source">Encyclopædia Britannica</div>Human Skeleton (EN)</div>
+        </a>
+        <a class="resource-link" href="https://www.innerbody.com/anatomy/skeletal" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#c9962a22">🔬</div>
+          <div class="link-text"><div class="source">InnerBody</div>Skeletal System Explorer</div>
+        </a>
+        <a class="resource-link" href="https://radiopaedia.org/articles/bone" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#c9962a22">🩻</div>
+          <div class="link-text"><div class="source">Radiopaedia</div>Radiología del hueso</div>
+        </a>
+        <a class="resource-link" href="https://www.youtube.com/watch?v=ZSNxFE5ky18" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#c9962a22">▶</div>
+          <div class="link-text"><div class="source">YouTube — CrashCourse</div>The Skeletal System (EN)</div>
+        </a>
+        <a class="resource-link" href="https://www.mheducation.es/bcv/guide/capitulo/8448176898.pdf" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#c9962a22">📄</div>
+          <div class="link-text"><div class="source">McGraw-Hill</div>Tejido Óseo PDF</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ · ✦ · ✦</div>
+
+  <!-- ════════════════════════════════════
+       II. SISTEMA MUSCULAR
+  ════════════════════════════════════ -->
+  <section class="sistema" id="muscular">
+    <div class="section-header">
+      <div class="section-icon icon-muscular">💪</div>
+      <div class="section-title-block">
+        <div class="tag">Sistema II — Aparato locomotor</div>
+        <h2 class="muscular-color">Sistema Muscular</h2>
+      </div>
+      <div class="section-number muscular-color">II</div>
+    </div>
+
+    <div class="facts-row">
+      <div class="fact-chip"><span class="num">650+</span><span class="label">Músculos esqueléticos</span></div>
+      <div class="fact-chip"><span class="num">40%</span><span class="label">Peso corporal</span></div>
+      <div class="fact-chip"><span class="num">3</span><span class="label">Tipos de músculo</span></div>
+      <div class="fact-chip"><span class="num">37°C</span><span class="label">Termogénesis basal</span></div>
+    </div>
+
+    <div class="content-grid">
+      <div class="img-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Muscles_anterior_labeled.png/440px-Muscles_anterior_labeled.png"
+             alt="Músculos del cuerpo humano, vista anterior" loading="lazy">
+        <div class="img-caption">Fig. 2 — Músculos superficiales, vista anterior (Wikimedia Commons)</div>
+      </div>
+      <div class="info-card muscular">
+        <h3>¿Qué es el Sistema Muscular?</h3>
+        <p>El sistema muscular está formado por todos los músculos del cuerpo, órganos especializados en la contracción. Es el responsable del movimiento voluntario e involuntario, el mantenimiento de la postura y la producción de calor corporal.</p>
+        <p>La unidad funcional del músculo esquelético es la <strong>sarcómera</strong>, compuesta por filamentos de actina y miosina cuya interacción deslizante genera la contracción (Teoría del Filamento Deslizante de Huxley, 1954).</p>
+        <p>La contracción se desencadena por el potencial de acción nervioso en la <strong>unión neuromuscular</strong>, liberando acetilcolina que despolariza la membrana del músculo.</p>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="detail-list">
+        <h3>Tipos de tejido muscular</h3>
+        <ul>
+          <li><strong>Esquelético (estriado voluntario):</strong> unido al esqueleto, control consciente, células multinucleadas</li>
+          <li><strong>Cardíaco:</strong> exclusivo del corazón, estriado, involuntario, células con un núcleo central y discos intercalares</li>
+          <li><strong>Liso (visceral):</strong> paredes de vísceras y vasos, involuntario, células fusiformes uninucleadas</li>
+        </ul>
+      </div>
+      <div class="detail-list">
+        <h3>Funciones del sistema muscular</h3>
+        <ul>
+          <li>Producción de movimiento corporal y locomoción</li>
+          <li>Mantenimiento de la postura y el equilibrio</li>
+          <li>Estabilización de articulaciones</li>
+          <li>Generación y conservación del calor corporal</li>
+          <li>Regulación de aperturas corporales (esfínteres)</li>
+          <li>Propulsión de sustancias (peristaltismo, flujo sanguíneo)</li>
+        </ul>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Músculo</th><th>Ubicación</th><th>Función</th><th>Tipo</th></tr></thead>
+      <tbody>
+        <tr><td>Diafragma</td><td>Cavidad torácica / abdominal</td><td>Respiración (inspiración)</td><td>Esquelético</td></tr>
+        <tr><td>Bíceps braquial</td><td>Brazo anterior</td><td>Flexión del codo, supinación</td><td>Esquelético</td></tr>
+        <tr><td>Cuádriceps femoral</td><td>Muslo anterior</td><td>Extensión de la rodilla</td><td>Esquelético</td></tr>
+        <tr><td>Miocardio</td><td>Pared del corazón</td><td>Bombeo sanguíneo</td><td>Cardíaco</td></tr>
+        <tr><td>Músculo liso intestinal</td><td>Pared del intestino</td><td>Peristaltismo</td><td>Liso</td></tr>
+        <tr><td>Glúteo mayor</td><td>Nalga</td><td>Extensión y rotación de la cadera</td><td>Esquelético</td></tr>
+      </tbody>
+    </table>
+
+    <div class="full-text">
+      <h3>Fisiología de la contracción muscular</h3>
+      <p>La contracción muscular sigue el ciclo de puentes cruzados: el calcio liberado del retículo sarcoplásmico se une a la troponina, desplaza la tropomiosina y expone los sitios de unión en la actina. La cabeza de miosina, cargada con ATP hidrolizado, se une a la actina, realiza el golpe de fuerza (movimiento de remo) y se libera al unirse un nuevo ATP.</p>
+      <p>Las fibras musculares se clasifican en <strong>tipo I (lentas, oxidativas)</strong> —resistentes a la fatiga, ricas en mitocondrias, para actividad aeróbica prolongada— y <strong>tipo II (rápidas, glucolíticas)</strong> —potentes, se fatigan pronto, para esfuerzos explosivos—. La composición varía según el entrenamiento y la genética individual.</p>
+      <p>Las patologías frecuentes incluyen: <strong>distrofia muscular de Duchenne</strong> (mutación en el gen de la distrofina), <strong>miopatías inflamatorias</strong> (polimiositis, dermatomiositis), <strong>contracturas</strong>, <strong>desgarros musculares</strong> y <strong>rabdomiólisis</strong> (destrucción masiva de fibras musculares).</p>
+    </div>
+
+    <div class="links-section">
+      <div class="links-grid">
+        <a class="resource-link" href="https://www.kenhub.com/es/library/anatomia/musculos-del-cuerpo-humano" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#d4695a22">💪</div>
+          <div class="link-text"><div class="source">Kenhub</div>Músculos del cuerpo humano</div>
+        </a>
+        <a class="resource-link" href="https://www.innerbody.com/anatomy/muscular" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#d4695a22">🔬</div>
+          <div class="link-text"><div class="source">InnerBody</div>Muscular System Explorer</div>
+        </a>
+        <a class="resource-link" href="https://teachmeanatomy.info/the-basics/tissues/muscle-tissue/" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#d4695a22">📚</div>
+          <div class="link-text"><div class="source">TeachMeAnatomy</div>Muscle Tissue (EN)</div>
+        </a>
+        <a class="resource-link" href="https://www.youtube.com/watch?v=jqy0i1KXUO4" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#d4695a22">▶</div>
+          <div class="link-text"><div class="source">YouTube — CrashCourse</div>The Muscular System (EN)</div>
+        </a>
+        <a class="resource-link" href="https://www.ncbi.nlm.nih.gov/books/NBK537236/" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#d4695a22">🧬</div>
+          <div class="link-text"><div class="source">NCBI / StatPearls</div>Muscle Histology (EN)</div>
+        </a>
+        <a class="resource-link" href="https://atlas.ecured.cu/index.php/Sistema_muscular" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#d4695a22">🌐</div>
+          <div class="link-text"><div class="source">EcuRed</div>Sistema muscular (ES)</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ · ✦ · ✦</div>
+
+  <!-- ════════════════════════════════════
+       III. SISTEMA NERVIOSO
+  ════════════════════════════════════ -->
+  <section class="sistema" id="nervioso">
+    <div class="section-header">
+      <div class="section-icon icon-nervioso">🧠</div>
+      <div class="section-title-block">
+        <div class="tag">Sistema III — Control e integración</div>
+        <h2 class="nervioso-color">Sistema Nervioso</h2>
+      </div>
+      <div class="section-number nervioso-color">III</div>
+    </div>
+
+    <div class="facts-row">
+      <div class="fact-chip"><span class="num">86×10⁹</span><span class="label">Neuronas en el encéfalo</span></div>
+      <div class="fact-chip"><span class="num">120m/s</span><span class="label">Velocidad de conducción</span></div>
+      <div class="fact-chip"><span class="num">31</span><span class="label">Pares nervios espinales</span></div>
+      <div class="fact-chip"><span class="num">12</span><span class="label">Pares nervios craneales</span></div>
+    </div>
+
+    <div class="content-grid">
+      <div class="img-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Gray728.svg/440px-Gray728.svg.png"
+             alt="Encéfalo humano, vista lateral" loading="lazy">
+        <div class="img-caption">Fig. 3 — Encéfalo humano, lóbulos cerebrales (Gray's Anatomy / Wikimedia)</div>
+      </div>
+      <div class="info-card nervioso">
+        <h3>¿Qué es el Sistema Nervioso?</h3>
+        <p>El sistema nervioso es la red de comunicación más compleja del organismo. Recibe información del medio externo e interno, la procesa y coordina respuestas adecuadas. Regula todas las funciones corporales, incluyendo la cognición, la emoción y la conducta.</p>
+        <p>Se divide en <strong>Sistema Nervioso Central (SNC)</strong> —encéfalo y médula espinal— y <strong>Sistema Nervioso Periférico (SNP)</strong> —nervios craneales, espinales y ganglios—. El SNP se subdivide a su vez en somático (voluntario) y autónomo (involuntario: simpático y parasimpático).</p>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="detail-list">
+        <h3>Divisiones del Sistema Nervioso Central</h3>
+        <ul>
+          <li><strong>Cerebro (telencéfalo + diencéfalo):</strong> cognición, lenguaje, memoria, emoción</li>
+          <li><strong>Cerebelo:</strong> coordinación motora fina, equilibrio, aprendizaje motor</li>
+          <li><strong>Tronco encefálico</strong> (mesencéfalo, protuberancia, bulbo): funciones vitales automáticas</li>
+          <li><strong>Médula espinal:</strong> conducción de señales y arcos reflejos</li>
+          <li>Protegido por <strong>meninges</strong> (duramadre, aracnoides, piamadre) y <abbr title="Líquido cefalorraquídeo">LCR</abbr></li>
+        </ul>
+      </div>
+      <div class="detail-list">
+        <h3>La neurona — unidad funcional</h3>
+        <ul>
+          <li><strong>Soma (cuerpo celular):</strong> núcleo y orgánulos</li>
+          <li><strong>Dendritas:</strong> reciben señales aferentes</li>
+          <li><strong>Axón:</strong> conduce el impulso nervioso (potencial de acción)</li>
+          <li><strong>Botones sinápticos:</strong> liberación de neurotransmisores</li>
+          <li><strong>Mielina:</strong> vaina aislante producida por oligodendrocitos (SNC) o células de Schwann (SNP)</li>
+          <li><strong>Tipos:</strong> sensoriales, motoras, interneuronas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="full-text">
+      <h3>Neurotransmisión y Sistema Nervioso Autónomo</h3>
+      <p>La transmisión sináptica involucra la liberación de <strong>neurotransmisores</strong> desde la terminal presináptica hacia la hendidura sináptica, donde se unen a receptores postsinápticos. Los principales neurotransmisores son: <strong>glutamato</strong> (excitatorio principal), <strong>GABA</strong> (inhibitorio principal), <strong>dopamina</strong> (circuitos de recompensa y movimiento), <strong>serotonina</strong> (estado de ánimo), <strong>noradrenalina</strong> y <strong>acetilcolina</strong>.</p>
+      <p>El <strong>sistema simpático</strong> ("lucha o huida") actúa en situaciones de estrés: aumenta la frecuencia cardíaca, dilata los bronquios y moviliza glucosa. El <strong>sistema parasimpático</strong> ("descanso y digestión") contrarresta estos efectos, favoreciendo la recuperación y la digestión.</p>
+      <p>Las principales patologías incluyen: <strong>Alzheimer</strong> (neurodegeneración con depósitos de β-amiloide y ovillos de tau), <strong>Parkinson</strong> (pérdida de dopamina en sustancia negra), <strong>esclerosis múltiple</strong> (desmielinización autoinmune), <strong>epilepsia</strong> (actividad eléctrica anormal), <strong>accidente cerebrovascular</strong> (ACV) y <strong>meningitis</strong>.</p>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Lóbulo cerebral</th><th>Funciones principales</th><th>Área asociada</th></tr></thead>
+      <tbody>
+        <tr><td>Frontal</td><td>Planificación, decisión, lenguaje expresivo (Broca), motricidad voluntaria</td><td>Corteza motora primaria (área 4)</td></tr>
+        <tr><td>Parietal</td><td>Procesamiento somatosensorial, orientación espacial, cálculo</td><td>Corteza somatosensorial (áreas 3,1,2)</td></tr>
+        <tr><td>Temporal</td><td>Audición, comprensión del lenguaje (Wernicke), memoria declarativa</td><td>Corteza auditiva primaria (área 41)</td></tr>
+        <tr><td>Occipital</td><td>Procesamiento visual primario y superior</td><td>Corteza visual primaria (área 17)</td></tr>
+        <tr><td>Ínsula</td><td>Interoception, gustación, empatía, dolor</td><td>Corteza insular</td></tr>
+      </tbody>
+    </table>
+
+    <div class="links-section">
+      <div class="links-grid">
+        <a class="resource-link" href="https://www.kenhub.com/es/library/anatomia/sistema-nervioso-central" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#5a8fd422">🧠</div>
+          <div class="link-text"><div class="source">Kenhub</div>Sistema Nervioso Central</div>
+        </a>
+        <a class="resource-link" href="https://www.brainfacts.org/" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#5a8fd422">🔬</div>
+          <div class="link-text"><div class="source">Society for Neuroscience</div>BrainFacts.org (EN)</div>
+        </a>
+        <a class="resource-link" href="https://www.youtube.com/watch?v=qPix_X-9t7E" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#5a8fd422">▶</div>
+          <div class="link-text"><div class="source">YouTube — CrashCourse</div>The Nervous System (EN)</div>
+        </a>
+        <a class="resource-link" href="https://www.ncbi.nlm.nih.gov/books/NBK10865/" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#5a8fd422">🧬</div>
+          <div class="link-text"><div class="source">NCBI / Neuroscience</div>Purves: Neuroscience (EN)</div>
+        </a>
+        <a class="resource-link" href="https://atlas.ecured.cu/index.php/Sistema_nervioso" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#5a8fd422">🌐</div>
+          <div class="link-text"><div class="source">EcuRed</div>Sistema nervioso (ES)</div>
+        </a>
+        <a class="resource-link" href="https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#5a8fd422">🏛️</div>
+          <div class="link-text"><div class="source">NIH / NINDS</div>Brain Basics (EN)</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ · ✦ · ✦</div>
+
+  <!-- ════════════════════════════════════
+       IV. SISTEMA REPRODUCTOR
+  ════════════════════════════════════ -->
+  <section class="sistema" id="reproductor">
+    <div class="section-header">
+      <div class="section-icon icon-reprod">🧬</div>
+      <div class="section-title-block">
+        <div class="tag">Sistema IV — Reproducción y continuidad</div>
+        <h2 class="reprod-color">Sistema Reproductor</h2>
+      </div>
+      <div class="section-number reprod-color">IV</div>
+    </div>
+
+    <div class="facts-row">
+      <div class="num-chip" style="display:contents">
+        <div class="fact-chip"><span class="num">280</span><span class="label">Días de gestación (aprox.)</span></div>
+        <div class="fact-chip"><span class="num">1–5×10⁸</span><span class="label">Espermatozoides / eyaculado</span></div>
+        <div class="fact-chip"><span class="num">1–2×10⁶</span><span class="label">Ovocitos al nacer</span></div>
+        <div class="fact-chip"><span class="num">~450</span><span class="label">Ovulaciones en la vida</span></div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="img-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Female_reproductive_system_lateral_nolabel.png/440px-Female_reproductive_system_lateral_nolabel.png"
+             alt="Sistema reproductor femenino, corte sagital" loading="lazy">
+        <div class="img-caption">Fig. 4 — Sistema reproductor femenino, corte sagital (Wikimedia Commons)</div>
+      </div>
+      <div class="info-card reprod">
+        <h3>¿Qué es el Sistema Reproductor?</h3>
+        <p>El sistema reproductor es el conjunto de órganos cuya función es garantizar la reproducción y la perpetuación de la especie. Está íntimamente ligado al sistema endocrino a través de hormonas sexuales (estrógenos, progesterona, testosterona y gonadotropinas).</p>
+        <p>En la especie humana la reproducción es <strong>sexual</strong>: involucra la fusión de dos gametos haploides —ovocito y espermatozoide— para formar el cigoto diploide. La gametogénesis se produce por <strong>meiosis</strong>, garantizando la variabilidad genética.</p>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="detail-list">
+        <h3>Sistema reproductor femenino</h3>
+        <ul>
+          <li><strong>Ovarios:</strong> producen ovocitos (oogénesis) y hormonas (estrógenos, progesterona)</li>
+          <li><strong>Trompas de Falopio:</strong> conducen el óvulo; sitio habitual de fecundación</li>
+          <li><strong>Útero:</strong> órgano muscular donde se implanta y desarrolla el embrión</li>
+          <li><strong>Endometrio:</strong> mucosa uterina que se renueva en cada ciclo menstrual</li>
+          <li><strong>Cuello uterino (cérvix):</strong> barrera protectora, canal del parto</li>
+          <li><strong>Vagina:</strong> órgano copulador y canal del parto</li>
+          <li><strong>Vulva:</strong> genitales externos (labios, clítoris, vestíbulo)</li>
+        </ul>
+      </div>
+      <div class="detail-list">
+        <h3>Sistema reproductor masculino</h3>
+        <ul>
+          <li><strong>Testículos:</strong> producen espermatozoides (espermatogénesis) y testosterona; alojados en escroto (34 °C)</li>
+          <li><strong>Epidídimo:</strong> maduración y almacenamiento de espermatozoides</li>
+          <li><strong>Conducto deferente:</strong> transporta los espermatozoides hacia la uretra</li>
+          <li><strong>Vesículas seminales:</strong> secretan fructosa y prostaglandinas (60 % del semen)</li>
+          <li><strong>Próstata:</strong> secreta líquido alcalino que protege espermatozoides</li>
+          <li><strong>Glándulas de Cowper:</strong> lubrican la uretra antes de la eyaculación</li>
+          <li><strong>Pene:</strong> órgano copulador y vía de salida del semen y orina</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="full-text">
+      <h3>Ciclo menstrual y fecundación</h3>
+      <p>El ciclo menstrual dura en promedio <strong>28 días</strong> y se divide en: <strong>fase folicular</strong> (días 1–13, dominancia de FSH y estrógenos, maduración del folículo de De Graaf), <strong>ovulación</strong> (día 14, pico de LH), <strong>fase lútea</strong> (días 15–28, cuerpo lúteo secreta progesterona para preparar el endometrio). Si no hay fecundación, el cuerpo lúteo degenera y se produce la menstruación.</p>
+      <p>La <strong>fecundación</strong> ocurre habitualmente en el tercio distal de la trompa de Falopio. El espermatozoide penetra la zona pelúcida del óvulo por la reacción acrosómica, y las membranas se fusionan; se restablece la diploidía. El cigoto comienza a dividirse (segmentación) y llega al útero como blastocisto, implantándose en el endometrio alrededor del día 6–8 posovulación.</p>
+      <p>Las principales patologías incluyen: <strong>endometriosis</strong>, <strong>síndrome de ovario poliquístico (SOP)</strong>, <strong>infertilidad</strong>, <strong>cáncer de cérvix</strong> (asociado a VPH), <strong>cáncer de próstata</strong>, <strong>enfermedades de transmisión sexual (ETS)</strong> y alteraciones del desarrollo sexual (<abbr title="Diferencias en el desarrollo sexual">DSD</abbr>).</p>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Hormona</th><th>Origen</th><th>Función principal</th><th>Sexo</th></tr></thead>
+      <tbody>
+        <tr><td>FSH</td><td>Hipófisis anterior</td><td>Estimula maduración folicular / espermatogénesis</td><td>Ambos</td></tr>
+        <tr><td>LH</td><td>Hipófisis anterior</td><td>Desencadena ovulación / producción de testosterona</td><td>Ambos</td></tr>
+        <tr><td>Estrógenos</td><td>Ovarios / placenta</td><td>Caracteres sexuales secundarios femeninos, ciclo menstrual</td><td>Femenino</td></tr>
+        <tr><td>Progesterona</td><td>Cuerpo lúteo / placenta</td><td>Mantenimiento del embarazo, prepara endometrio</td><td>Femenino</td></tr>
+        <tr><td>Testosterona</td><td>Testículos / cápsulas suprarrenales</td><td>Espermatogénesis, caracteres sexuales masculinos</td><td>Masculino</td></tr>
+        <tr><td>hCG</td><td>Trofoblasto / placenta</td><td>Mantenimiento del cuerpo lúteo en el embarazo temprano</td><td>Femenino</td></tr>
+      </tbody>
+    </table>
+
+    <div class="links-section">
+      <div class="links-grid">
+        <a class="resource-link" href="https://www.kenhub.com/es/library/anatomia/sistema-reproductor-femenino" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#b06ad422">🧬</div>
+          <div class="link-text"><div class="source">Kenhub</div>Sistema reproductor femenino</div>
+        </a>
+        <a class="resource-link" href="https://www.kenhub.com/es/library/anatomia/sistema-reproductor-masculino" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#b06ad422">🧬</div>
+          <div class="link-text"><div class="source">Kenhub</div>Sistema reproductor masculino</div>
+        </a>
+        <a class="resource-link" href="https://www.innerbody.com/anatomy/reproductive-male" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#b06ad422">🔬</div>
+          <div class="link-text"><div class="source">InnerBody</div>Reproductive System Explorer</div>
+        </a>
+        <a class="resource-link" href="https://www.youtube.com/watch?v=RFDatCchpus" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#b06ad422">▶</div>
+          <div class="link-text"><div class="source">YouTube — CrashCourse</div>Reproductive System (EN)</div>
+        </a>
+        <a class="resource-link" href="https://www.who.int/news-room/fact-sheets/detail/sexual-and-reproductive-health" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#b06ad422">🌐</div>
+          <div class="link-text"><div class="source">OMS / WHO</div>Salud Sexual y Reproductiva</div>
+        </a>
+        <a class="resource-link" href="https://medlineplus.gov/spanish/femaleinfertility.html" target="_blank" rel="noopener">
+          <div class="link-icon" style="background:#b06ad422">🏛️</div>
+          <div class="link-text"><div class="source">MedlinePlus / NIH</div>Infertilidad y Salud Reproductiva (ES)</div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="divider">✦ · ✦ · ✦</div>
+
+  <!-- ════════════════════════════════════
+       GALERÍA DE FOTOS
+  ════════════════════════════════════ -->
+  <section class="galeria-section" id="galeria">
+    <div class="galeria-header">
+      <div class="galeria-icon">🖼️</div>
+      <div class="galeria-title">
+        <div class="tag">Sección V — Material Gráfico</div>
+        <h2>Galería de Imágenes</h2>
+      </div>
+    </div>
+
+    <!-- Zona de carga -->
+    <div class="foto-dropzone" id="foto-dropzone"
+         ondragover="fotoDragOver(event)"
+         ondragleave="fotoDragLeave()"
+         ondrop="fotoDropFile(event)">
+      <input type="file" id="foto-input" multiple
+             accept="image/*,.jpg,.jpeg,.png,.gif,.webp,.bmp"
+             onchange="fotoHandleFiles(this.files)">
+      <span class="foto-dropzone-icon">📷</span>
+      <h3>Arrastra imágenes aquí o haz clic para seleccionar</h3>
+      <p>Las fotos se mostrarán directamente en esta zona</p>
+      <div class="foto-types">
+        <span class="foto-type-tag">JPG</span>
+        <span class="foto-type-tag">PNG</span>
+        <span class="foto-type-tag">GIF</span>
+        <span class="foto-type-tag">WEBP</span>
+        <span class="foto-type-tag">BMP</span>
+      </div>
+    </div>
+
+    <!-- Contador -->
+    <div class="foto-counter" id="foto-counter" style="display:none;">
+      <span id="foto-count">0</span> imagen(es) cargada(s) — haz clic en una para ampliarla
+    </div>
+
+    <!-- Grid de fotos -->
+    <div class="foto-grid" id="foto-grid">
+      <div class="foto-empty" id="foto-empty">
+        ◈ &nbsp; Aún no has subido ninguna imagen &nbsp; ◈
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox" onclick="lightboxClose()">
+  <button class="lightbox-close" onclick="lightboxClose()">✕</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer>
+  <p>Atlas del Cuerpo Humano &nbsp;·&nbsp; <span>Ciencias Naturales</span> &nbsp;·&nbsp; Secundaria</p>
+  <p style="margin-top:8px;opacity:0.5">Las imágenes y recursos enlazados pertenecen a sus respectivos autores — uso académico</p>
+</footer>
+
+<script>
+  // Botón scroll top
+  const btn = document.getElementById('scrollBtn');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Animación al hacer scroll (Intersection Observer)
+  const sections = document.querySelectorAll('.sistema');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  sections.forEach(s => {
+    s.style.animationPlayState = 'paused';
+    io.observe(s);
+  });
+
+  // Active nav highlight
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.borderBottom = a.getAttribute('href') === '#'+current
+        ? '2px solid var(--gold)' : 'none';
+    });
+  });
+  // ══════════════════════════════════════════
+  //  GALERÍA DE FOTOS
+  // ══════════════════════════════════════════
+  let fotoList = []; // { name, dataUrl }
+
+  function fotoHandleFiles(files) {
+    if (!files || !files.length) return;
+    Array.from(files).forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        fotoList.push({ name: file.name, dataUrl: e.target.result });
+        fotoRender();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function fotoRender() {
+    const grid    = document.getElementById('foto-grid');
+    const empty   = document.getElementById('foto-empty');
+    const counter = document.getElementById('foto-counter');
+    const countEl = document.getElementById('foto-count');
+
+    if (!fotoList.length) {
+      grid.innerHTML = '';
+      grid.appendChild(empty);
+      counter.style.display = 'none';
+      return;
+    }
+
+    counter.style.display = 'block';
+    countEl.textContent = fotoList.length;
+
+    grid.innerHTML = fotoList.map((f, i) => `
+      <div class="foto-card" onclick="lightboxOpen(${i})">
+        <img src="${f.dataUrl}" alt="${f.name}" loading="lazy">
+        <div class="foto-card-overlay">
+          <span class="foto-card-name">${f.name}</span>
+          <button class="btn-foto-del" onclick="fotoDelete(event,${i})" title="Eliminar">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function fotoDelete(event, idx) {
+    event.stopPropagation();
+    fotoList.splice(idx, 1);
+    fotoRender();
+  }
+
+  // Drag & drop
+  function fotoDragOver(e) {
+    e.preventDefault();
+    document.getElementById('foto-dropzone').classList.add('dragover');
+  }
+  function fotoDragLeave() {
+    document.getElementById('foto-dropzone').classList.remove('dragover');
+  }
+  function fotoDropFile(e) {
+    e.preventDefault();
+    document.getElementById('foto-dropzone').classList.remove('dragover');
+    fotoHandleFiles(e.dataTransfer.files);
+  }
+
+  // Lightbox
+  function lightboxOpen(idx) {
+    const f = fotoList[idx];
+    document.getElementById('lightbox-img').src       = f.dataUrl;
+    document.getElementById('lightbox-img').alt       = f.name;
+    document.getElementById('lightbox-caption').textContent = f.name;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function lightboxClose() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.getElementById('lightbox-img').src = '';
+    document.body.style.overflow = '';
+  }
+
+  // Cerrar lightbox con Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') lightboxClose();
+  });
+
+  // Evitar que clic en la imagen cierre el lightbox
+  document.getElementById('lightbox-img').addEventListener('click', e => e.stopPropagation());
+</script>
+</body>
+</html>
